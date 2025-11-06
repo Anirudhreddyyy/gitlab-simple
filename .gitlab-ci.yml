@@ -1,0 +1,40 @@
+stages:
+  - build
+  - test
+  - deploy
+
+image: node:18
+
+cache:
+  paths:
+    - node_modules/
+
+before_script:
+  - node --version
+  - npm --version
+
+build_job:
+  stage: build
+  script:
+    - npm ci || npm install
+    - npm run build
+  artifacts:
+    paths:
+      - public/
+    expire_in: 1 hour
+
+test_job:
+  stage: test
+  script:
+    - npm ci || npm install
+    - npm run test
+
+pages:
+  stage: deploy
+  script:
+    - echo "Deploying static page..."
+  artifacts:
+    paths:
+      - public
+  only:
+    - main

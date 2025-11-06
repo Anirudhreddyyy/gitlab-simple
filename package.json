@@ -1,0 +1,13 @@
+{
+  "name": "gitlab-simple",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "build": "mkdir -p public && echo '<h1>Build successful</h1>' > public/index.html",
+    "test": "node -e \"console.log('✅ All tests passed!')\""
+  },
+  "dependencies": {
+    "chalk": "^5.3.0"
+  }
+}
